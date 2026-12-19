@@ -29,7 +29,7 @@ jobs:
         with:
           repository: revenium/.github
           # Falls back to main only if the runner does not expose the workflow's own revision.
-          ref: ${{ job.workflow_sha || 'main' }}
+          ref: 0000000000000000000000000000000000000000
           path: .revenium-key-scan
           # Not sparse: sparse-checkout implies a blobless fetch, and the lazy blob download in `git checkout` is not retried.
           persist-credentials: false
