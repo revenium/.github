@@ -31,7 +31,7 @@ jobs:
           # Falls back to main only if the runner does not expose the workflow's own revision.
           ref: ${{ job.workflow_sha || 'main' }}
           path: .revenium-key-scan
-          sparse-checkout: secret-scan
+          # Not sparse: sparse-checkout implies a blobless fetch, and the lazy blob download in `git checkout` is not retried.
           persist-credentials: false
 
       - name: Show scanner revision
